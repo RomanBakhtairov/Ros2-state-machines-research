@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<StateMachine name="TurtleControl" outcomes="EXIT" start_state="POINTS_GENERATOR" description="Turtle control state machine for point navigation">
+  <State name="POINTS_GENERATOR" type="py" module="sm_turtle.turtle_controller" class="Points_Generator_State" x="-209.78" y="-94.40">
+    <Transition from="generated" to="POINT_CHANGER" />
+    <Transition from="went_wrong" to="EXIT" />
+  </State><State name="POINT_CHANGER" type="py" module="sm_turtle.turtle_controller" class="Point_Changer_State" x="-291.46" y="153.98">
+    <Transition from="no_more_points" to="POINTS_GENERATOR" />
+    <Transition from="point_chosen" to="CONC" />
+  </State><Concurrence name="CONC" outcomes="WORKING_outcome EXIT_outcome EXIT_ERROR_outcome" default_outcome="EXIT_ERROR_outcome" x="418.89" y="143.61">
+    <State name="MONITOR" type="py" module="sm_turtle.turtle_controller" class="Am_I_Achived_The_Point_State" description="Outcomes:&#10; - point_achived&#10; - timeout&#10; - keep_going&#10; - canceled&#10; - error" x="-217.43" y="-161.55" />
+    <State name="ACTOR" type="py" module="sm_turtle.turtle_controller" class="Go_To_The_Point_State" description="Outcomes:&#10; - succeeded" x="-239.85" y="-59.32" />
+    <State name="Energy_check" type="py" module="sm_turtle.turtle_controller" class="Monitor_Energy_Expenses_State" description="Outcomes:&#10; - energy_updated&#10; - energy_check_error&#10; - canceled&#10; - timeout" x="-245.56" y="-328.97" />
+    <FinalOutcome name="WORKING_outcome" instance_id="WORKING_outcome-205e8352" x="288.72" y="-245.28" />
+    <FinalOutcome name="EXIT_outcome" instance_id="EXIT_outcome-cfa7cc43" x="305.36" y="-50.89" />
+    <FinalOutcome name="EXIT_ERROR_outcome" instance_id="EXIT_ERROR_outcome-a117737d" x="4.00" y="100.08" />
+    <OutcomeMap outcome="WORKING_outcome">
+      <Item state="MONITOR" outcome="keep_going" />
+      <Item state="ACTOR" outcome="succeeded" />
+      <Item state="Energy_check" outcome="energy_updated" />
+    </OutcomeMap><OutcomeMap outcome="EXIT_outcome">
+      <Item state="ACTOR" outcome="succeeded" />
+      <Item state="MONITOR" outcome="point_achived" />
+      <Item state="Energy_check" outcome="energy_updated" />
+    </OutcomeMap><OutcomeMap outcome="EXIT_ERROR_outcome">
+      <Item state="ACTOR" outcome="succeeded" />
+      <Item state="MONITOR" outcome="timeout" />
+      <Item state="MONITOR" outcome="canceled" />
+      <Item state="MONITOR" outcome="error" />
+      <Item state="Energy_check" outcome="energy_check_error" />
+      <Item state="Energy_check" outcome="canceled" />
+      <Item state="Energy_check" outcome="timeout" />
+    </OutcomeMap><Transition from="EXIT_ERROR_outcome" to="EXIT" to_instance="EXIT-6cde9aa2" />
+    <Transition from="WORKING_outcome" to="CONC" />
+    <Transition from="EXIT_outcome" to="CHEKING_ENERGY_FOR_CHARGING" />
+  </Concurrence><State name="CHEKING_ENERGY_FOR_CHARGING" type="py" module="sm_turtle.turtle_controller" class="On_Energy_Behavior_Changer" description="Outcomes:&#10; - Energy_is_enough&#10; - There_no_energy&#10; - Energy_behavior_error" x="78.10" y="388.92">
+    <Transition from="Energy_is_enough" to="POINT_CHANGER" />
+    <Transition from="There_no_energy" to="GOING_TO_CHARGING" />
+    <Transition from="Energy_behavior_error" to="EXIT" to_instance="EXIT-6cde9aa2" />
+  </State><Concurrence name="GOING_TO_CHARGING" outcomes="ACHIVED GO_ON" default_outcome="ACHIVED" x="-348.65" y="466.54">
+    <State name="GO_TO_CHARGE" type="py" module="sm_turtle.turtle_controller" class="Go_To_The_Point_State" description="Outcomes:&#10; - succeeded" x="-333.83" y="-261.01" />
+    <State name="POINT_STATE_MONITOR" type="py" module="sm_turtle.turtle_controller" class="Am_I_Achived_The_Point_State" description="Outcomes:&#10; - canceled&#10; - error&#10; - point_achived&#10; - timeout&#10; - keep_going" x="-404.95" y="14.08" />
+    <FinalOutcome name="ACHIVED" instance_id="ACHIVED-be5daa39" x="-705.12" y="-90.52" />
+    <FinalOutcome name="GO_ON" instance_id="GO_ON-441822c4" x="13.99" y="-89.22" />
+    <OutcomeMap outcome="ACHIVED">
+      <Item state="GO_TO_CHARGE" outcome="succeeded" />
+      <Item state="POINT_STATE_MONITOR" outcome="point_achived" />
+    </OutcomeMap><OutcomeMap outcome="GO_ON">
+      <Item state="GO_TO_CHARGE" outcome="succeeded" />
+      <Item state="POINT_STATE_MONITOR" outcome="canceled" />
+      <Item state="POINT_STATE_MONITOR" outcome="error" />
+      <Item state="POINT_STATE_MONITOR" outcome="timeout" />
+      <Item state="POINT_STATE_MONITOR" outcome="keep_going" />
+    </OutcomeMap><Transition from="GO_ON" to="GOING_TO_CHARGING" />
+    <Transition from="ACHIVED" to="CHARGING" />
+  </Concurrence><State name="CHARGING" namespace="conc_executor" type="py" module="sm_turtle.turtle_controller" class="On_Charging_Point" description="Outcomes:&#10; - Still_charged&#10; - Energy_charging_error&#10; - Full_battery" x="-595.59" y="-142.91">
+    <Transition from="Still_charged" to="CHARGING" />
+    <Transition from="Energy_charging_error" to="EXIT" to_instance="EXIT-6cde9aa2" />
+    <Transition from="Full_battery" to="POINT_CHANGER" />
+  </State><FinalOutcome name="EXIT" description="State machine exit" instance_id="EXIT-6cde9aa2" x="85.38" y="-211.16" />
+</StateMachine>

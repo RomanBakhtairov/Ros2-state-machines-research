@@ -1,0 +1,4 @@
+<launch>
+  <node pkg="turtlesim" exec="turtlesim_node" name="sim"/>
+  <node pkg="sm_turtle" exec="turtle_controller" name="control"/>
+</launch>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<StateMachine name="" start_state="MY_factory">
+  <Key name="current_position" type="in/out" description="Current turtle position" />
+  <Key name="points_for_target" type="in/out" description="List of generated points" />
+  <Key name="target_position" type="in/out" description="Current target position" />
+  <StateMachine name="MY_factory" type="xml" file_name="example_factory.xml" package="sm_turtle" description="Turtle control state machine for point navigation&#10;&#10;Outcomes:&#10; - EXIT: State machine exit&#10;&#10;Parameters:&#10; - points_count: Number of points to generate Default: 3 (int)&#10; - border_restriction: Border restriction for points Default: 11.4 (float)&#10; - speed: Turtle movement speed Default: 0.1 (float)&#10; - radius: Radius to consider point achieved Default: 0.3 (float)&#10; - msg_queue: Message queue size for monitor Default: 10 (int)&#10; - timeout: Timeout for monitor Default: 5 (int)&#10;&#10;Input Keys:&#10; - points_for_target: List of generated points (str)&#10; - target_position: Current target position (str)&#10; - current_position: Current turtle position (str)&#10;&#10;Output Keys:&#10; - points_for_target: List of generated points (str)&#10; - target_position: Current target position (str)&#10; - current_position: Current turtle position (str)" x="-5.00" y="-305.00" />
+</StateMachine>
